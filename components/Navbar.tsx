@@ -1,48 +1,35 @@
 "use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
-
-const links = [
-  { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Services", path: "/services" },
-  { name: "Contact", path: "/contact" },
-];
+import { useEffect, useState } from "react";
 
 export default function Navbar() {
-  const pathname = usePathname();
+    const [scrolled, setScrolled] = useState(false);
 
-  return (
-    <motion.nav
-      initial={{ y: -50, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur border-b border-white/10"
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <h1 className="text-xl font-bold text-white">
-          Innovation
-        </h1>
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 50);
+        window.addEventListener("scroll", onScroll);
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
-        <ul className="flex gap-8">
-          {links.map((link) => (
-            <li key={link.path}>
-              <Link
-                href={link.path}
-                className={`transition ${
-                  pathname === link.path
-                    ? "text-blue-400"
-                    : "text-gray-400 hover:text-white"
+    return (
+        <nav
+            className={`fixed top-0 w-full z-50 transition-all ${scrolled ? "bg-black/80 backdrop-blur border-b border-gray-800" : ""
                 }`}
-              >
-                {link.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </motion.nav>
-  );
+        >
+            <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+                <h1 className="text-xl font-bold text-cyan-400">Innovation Club</h1>
+                <ul className="flex gap-6 text-gray-300">
+                    <li><a href="#home" className="hover:text-white">Home</a></li>
+                    <li><a href="#services" className="hover:text-white">Services</a></li>
+                    <li><a href="#about" className="hover:text-white">About</a></li>
+                    <li>
+                        <a href="#inscription" className="hover:text-purple-400">
+                            Inscription
+                        </a>
+                    </li>
+
+                    <li><a href="#contact" className="hover:text-white">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    );
 }
