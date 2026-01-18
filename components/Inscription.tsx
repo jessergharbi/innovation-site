@@ -1,7 +1,8 @@
+"use client";
 import { useState } from "react";
 
-const Inscription = () => {
-  const [form, setForm] = useState({
+export default function Inscription() {
+  const [data, setData] = useState({
     name: "",
     email: "",
     field: "",
@@ -9,21 +10,21 @@ const Inscription = () => {
   });
 
   const handleChange = (e: any) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setData({ ...data, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e: any) => {
     e.preventDefault();
 
-    const old = JSON.parse(localStorage.getItem("inscriptions") || "[]");
-    localStorage.setItem("inscriptions", JSON.stringify([...old, form]));
+    const saved = JSON.parse(localStorage.getItem("inscriptions") || "[]");
+    localStorage.setItem("inscriptions", JSON.stringify([...saved, data]));
 
-    alert("Inscription envoyée avec succès ✅");
-    setForm({ name: "", email: "", field: "", specialty: "" });
+    alert("Inscription envoyée ✅");
+    setData({ name: "", email: "", field: "", specialty: "" });
   };
 
   return (
-    <div style={{ color: "white", paddingTop: "120px" }}>
+    <main style={{ paddingTop: "120px", color: "white" }}>
       <h1>Inscription</h1>
 
       <form onSubmit={handleSubmit}>
@@ -34,8 +35,6 @@ const Inscription = () => {
 
         <button type="submit">Send</button>
       </form>
-    </div>
+    </main>
   );
-};
-
-export default Inscription;
+}
